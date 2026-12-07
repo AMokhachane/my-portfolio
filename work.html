@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Case study: Corekin Restaurant Platform – Amanda Mokhachane</title>
+
+  <!-- Font: Space Grotesk -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+
+  <!-- All styling lives in this file -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       NAVIGATION
+       ====================================================================== -->
+  <nav class="nav">
+    <div class="wrap">
+      <a class="nav__logo" href="index.html#top"><b>&lt;/&gt;</b> Amanda M.</a>
+
+      <ul class="nav__links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#journey">Journey</a></li>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ======================================================================
+       CASE STUDY HEADER
+       ====================================================================== -->
+  <header class="case-hero">
+    <div class="wrap">
+      <a class="back-link" href="index.html#work">← Back to all work</a>
+
+      <h1 class="case-hero__title">Corekin Restaurant Platform</h1>
+      <p class="case-hero__lead">
+        A stock taking, HR and accounting system for a wine restaurant, built on top of
+        Yoco so the team can finally count glasses, not just bottles.
+      </p>
+
+      <dl class="case-meta">
+        <div><dt>Client</dt><dd>A newly opened, wine-focused restaurant</dd></div>
+        <div><dt>My role</dt><dd>Founder and developer, Corekin Technologies</dd></div>
+        <div><dt>Status</dt><dd>In development, 2026</dd></div>
+        <div><dt>Stack</dt><dd>C#, .NET, SQL, React, JavaScript, HTML, CSS</dd></div>
+      </dl>
+    </div>
+  </header>
+
+
+  <!-- ======================================================================
+       THE PROBLEM
+       ====================================================================== -->
+  <section class="section section--alt" id="problem">
+    <div class="wrap">
+      <div class="eyebrow">/ The problem</div>
+      <h2 class="section__title">Yoco could not see how a wine restaurant really sells.</h2>
+
+      <div class="prose">
+        <p>
+          The restaurant had just opened and ran everything through Yoco. Yoco is great for taking
+          payments, but a restaurant that sells mostly wine needs more from its stock numbers.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="project">
+          <h3>Bottles only</h3>
+          <p>Yoco counts whole bottles. Wine is sold by the glass, so the real amount left in an
+            opened bottle was invisible.</p>
+        </div>
+        <div class="project">
+          <h3>One flat number</h3>
+          <p>Yoco shows every item as a single stock figure. It does not separate the storeroom
+            from the storefront, so nobody knew what was safe to promise a guest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       THE SOLUTION
+       ====================================================================== -->
+  <section class="section" id="solution">
+    <div class="wrap">
+      <div class="eyebrow">/ The solution</div>
+      <h2 class="section__title">An app that uses Yoco, and adds what Yoco is missing.</h2>
+
+      <div class="prose">
+        <p>
+          We use Yoco’s integrations to bring sales into our own app. The app then does the stock
+          work Yoco cannot, and sends the agreed results back to Yoco.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="project">
+          <h3>Glass-level stock</h3>
+          <p>Wine is tracked in bottles and glasses, for example “3 btl · 15 glasses”. Staff can
+            open a new bottle in the app, and the numbers follow.</p>
+        </div>
+        <div class="project">
+          <h3>Storeroom and lounge floor</h3>
+          <p>Sealed stock lives in the storeroom and open stock on the lounge floor. The app counts and
+            reports each place separately.</p>
+        </div>
+        <div class="project">
+          <h3>Honest stock taking</h3>
+          <p>Staff count without seeing the system’s numbers. An admin then reviews every difference
+            and decides what happens next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       TWO LOGIN ROLES
+       Each role has its own login, menu and screens.
+       ====================================================================== -->
+  <section class="section section--alt" id="roles">
+    <div class="wrap">
+      <div class="eyebrow">/ Two roles</div>
+      <h2 class="section__title">One app, two logins: Staff and Admin.</h2>
+
+      <div class="prose">
+        <p>
+          People sign in as Staff or Admin and only see what their role needs. Staff keep the floor
+          running. Admins control stock, money, people and settings.
+        </p>
+      </div>
+
+      <figure class="shot">
+        <a href="images/corekin/login.jpg" target="_blank" rel="noopener">
+          <img src="images/corekin/login.jpg" loading="lazy"
+               alt="Login screen with an Admin and Staff switch, email and password fields, and Microsoft and Google sign-in">
+        </a>
+        <figcaption>The login screen, with the Admin and Staff switch at the top.</figcaption>
+      </figure>
+
+      <div class="roles">
+
+        <!-- Staff role -->
+        <div class="role">
+          <h3>Staff</h3>
+          <p class="role__summary">Floor staff who serve guests and count stock.</p>
+          <ul class="checklist">
+            <li>See what is in stock before promising a guest a bottle</li>
+            <li>Search any wine or drink, or browse by Red, White, Rosé, Sparkling, Zero alcohol and Spirits</li>
+            <li>See what is running low and what is sold out</li>
+            <li>Log wastage, open a new bottle and flag low stock</li>
+            <li>Do the weekly stock take for the Storeroom and the Lounge floor, with system numbers hidden</li>
+            <li>Request and track their own leave</li>
+          </ul>
+
+          <figure class="shot">
+            <a href="images/corekin/staff-dashboard.jpg" target="_blank" rel="noopener">
+              <img src="images/corekin/staff-dashboard.jpg" loading="lazy"
+                   alt="Staff dashboard showing search, drink categories, and lists of items running low and sold out">
+            </a>
+            <figcaption>Staff dashboard: stock status at a glance.</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="images/corekin/staff-stock-take.jpg" target="_blank" rel="noopener">
+              <img src="images/corekin/staff-stock-take.jpg" loading="lazy"
+                   alt="Staff stock take screen with Storeroom and Lounge floor tabs and plus and minus counters for each wine">
+            </a>
+            <figcaption>Staff stock take: count each product and submit.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Admin role -->
+        <div class="role">
+          <h3>Admin</h3>
+          <p class="role__summary">Owners and managers with full control of stock, team and settings.</p>
+          <ul class="checklist">
+            <li>See sales today, stock value on hand, items running low and items sold out</li>
+            <li>Track sales over the last 14 days and stock value by drink type</li>
+            <li>Receive deliveries and manage suppliers and orders</li>
+            <li>Review each stock take: system number against counted number, then change the stock to the count or keep the system number</li>
+            <li>Send a count back for a recount, or export it to Excel</li>
+            <li>See profit, expenses and reports</li>
+            <li>Manage employees, approve leave and change settings</li>
+          </ul>
+
+          <figure class="shot">
+            <a href="images/corekin/admin-dashboard.jpg" target="_blank" rel="noopener">
+              <img src="images/corekin/admin-dashboard.jpg" loading="lazy"
+                   alt="Admin dashboard with sales today, stock on hand, running low and sold out cards, a 14 day sales chart and stock by type chart">
+            </a>
+            <figcaption>Admin dashboard: sales, stock value and a 14-day trend.</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <a href="images/corekin/admin-stock-take-review.jpg" target="_blank" rel="noopener">
+              <img src="images/corekin/admin-stock-take-review.jpg" loading="lazy"
+                   alt="Admin stock take review comparing system and counted numbers with options to change the stock or keep it">
+            </a>
+            <figcaption>Admin stock take review: decide on every difference.</figcaption>
+          </figure>
+        </div>
+
+      </div>
+
+      <p class="note">Screenshots show the demo build with sample data.</p>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       HR MODULE
+       ====================================================================== -->
+  <section class="section" id="hr">
+    <div class="wrap">
+      <div class="eyebrow">/ HR</div>
+      <h2 class="section__title">Stock taking was only the start: HR for the team too.</h2>
+
+      <div class="prose">
+        <p>
+          A restaurant is a team, so I added an HR section. Admins keep one file per employee, see who is
+          on leave today and spot missing paperwork. Staff request leave from their own menu.
+        </p>
+      </div>
+
+      <ul class="checklist" style="margin-top:24px">
+        <li>Employee list with position, full-time or part-time, and start date</li>
+        <li>A file status for each person, such as “File complete” or “1 document missing”</li>
+        <li>Document tracking for CVs, ID copies and proof of payment</li>
+        <li>“On leave today” count, based on approved leave only</li>
+        <li>Leave requests from staff, with approval from an admin</li>
+      </ul>
+
+      <figure class="shot">
+        <a href="images/corekin/hr-employees.jpg" target="_blank" rel="noopener">
+          <img src="images/corekin/hr-employees.jpg" loading="lazy"
+               alt="Employees page listing staff with their positions, start dates and file status">
+        </a>
+        <figcaption>Employees page: everyone in one place, with file status.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       VIDEO WALKTHROUGH
+       TODO: save your video as videos/corekin-walkthrough.mp4
+       (inside the "videos" folder next to index.html)
+       ====================================================================== -->
+  <section class="section section--alt" id="walkthrough">
+    <div class="wrap">
+      <div class="eyebrow">/ Walkthrough</div>
+      <h2 class="section__title">See the app in action.</h2>
+
+      <video class="video" controls preload="metadata">
+        <source src="videos/corekin-walkthrough.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       TECH AND INTEGRATIONS
+       ====================================================================== -->
+  <section class="section" id="tech">
+    <div class="wrap">
+      <div class="eyebrow">/ Under the hood</div>
+      <h2 class="section__title">Built with a full-stack Microsoft and React setup.</h2>
+
+      <div class="skills">
+        <div>
+          <h3>Front end</h3>
+          <ul>
+            <li>React</li>
+            <li>JavaScript</li>
+            <li>HTML</li>
+            <li>CSS</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Back end and data</h3>
+          <ul>
+            <li>C#</li>
+            <li>.NET</li>
+            <li>SQL as the database</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Integrations</h3>
+          <ul>
+            <li>Yoco: sales come in, and agreed stock changes go back after a stock take</li>
+            <li>Xero: connects the accounting side of the platform</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       CONTACT
+       ====================================================================== -->
+  <section class="section section--alt" id="contact">
+    <div class="wrap">
+      <div class="eyebrow">/ Next</div>
+      <h2 class="section__title">Need something like this for your business?</h2>
+
+      <!-- TODO: replace with your real email -->
+      <a class="button" href="#">Email me</a>
+      <a class="button button--outline" href="index.html#work">More work</a>
+    </div>
+  </section>
+
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="wrap">© 2026 Amanda Mokhachane · Corekin Technologies</div>
+  </footer>
+
+</body>
+</html>
