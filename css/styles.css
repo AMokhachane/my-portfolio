@@ -1,0 +1,543 @@
+/* ==========================================================================
+   AMANDA MOKHACHANE – PORTFOLIO STYLES
+   ==========================================================================
+   TABLE OF CONTENTS
+   1. Colours & variables   (change the green theme here)
+   2. Base / reset
+   3. Layout helpers
+   4. Navigation
+   5. Hero (home section)
+   6. Section basics
+   7. About
+   8. Journey (timeline)
+   9. Work (project cards)
+   10. Skills
+   11. Contact
+   12. Footer
+   13. Responsive (tablet / phone)
+   14. Reduced motion
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. COLOURS & VARIABLES
+   ========================================================================== */
+:root {
+  /* Backgrounds */
+  --bg:        #07140f;   /* main page background */
+  --bg-alt:    #0d2119;   /* alternating sections */
+
+  /* Lines and text */
+  --line:      #1d3a2d;   /* borders and dividers */
+  --text:      #e9f6ee;   /* main text */
+  --muted:     #9db8a8;   /* softer text */
+
+  /* Greens */
+  --accent:    #1fd37a;   /* bright emerald: buttons, highlights */
+  --accent-dk: #0a8f4f;   /* darker green: glow, tag borders */
+  --on-accent: #04150c;   /* text on top of bright green */
+
+  color-scheme: dark;
+}
+
+
+/* ==========================================================================
+   2. BASE / RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;   /* stops the sticky nav covering section titles */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.65 "Space Grotesk", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* ==========================================================================
+   3. LAYOUT HELPERS
+   ========================================================================== */
+
+/* Centres content and limits its width */
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Small green label above section headings, e.g. "/ About me" */
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   4. NAVIGATION
+   ========================================================================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(7, 20, 15, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.nav__logo {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nav__logo b {
+  color: var(--accent);
+}
+
+.nav__links {
+  display: flex;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  overflow-x: auto;
+}
+
+.nav__links a:hover {
+  color: var(--accent);
+}
+
+
+/* ==========================================================================
+   5. HERO (HOME SECTION)
+   Three columns: intro text | photo | side panel
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 0.8fr;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  max-width: 1140px;
+  min-height: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 0;
+  overflow: hidden;
+}
+
+/* --- Hero: left column (intro) --- */
+.hero__bar {
+  width: 90px;
+  height: 5px;
+  margin-bottom: 34px;
+  background: var(--accent);
+}
+
+.hero__title {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 22px;
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.hero__intro {
+  max-width: 400px;
+  color: var(--muted);
+}
+
+.hero__scroll {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-top: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 34px;
+  transition: transform 0.2s;
+}
+
+.hero__scroll:hover {
+  transform: translateY(6px);
+}
+
+/* --- Hero: middle column (photo) --- */
+.hero__photo {
+  position: relative;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 4 / 5;
+}
+
+/* Green glow behind the photo */
+.hero__photo::before {
+  content: "";
+  position: absolute;
+  inset: 8% -6% 0;
+  background: radial-gradient(circle at 50% 40%, var(--accent-dk), transparent 68%);
+  opacity: 0.55;
+}
+
+.hero__photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 220px 220px 0 0;            /* arched top */
+  -webkit-mask-image: linear-gradient(#000 82%, transparent);
+          mask-image: linear-gradient(#000 82%, transparent);  /* fades out at the bottom */
+}
+
+/* --- Hero: right column (side panel) --- */
+.hero__side {
+  font-size: 15px;
+}
+
+.hero__side-block {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__side-block:last-child {
+  border-bottom: 0;
+}
+
+.hero__side-block h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero__side-block p {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+/* Underlined link, e.g. "Learn more →" */
+.link-underline {
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.social a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+
+/* ==========================================================================
+   6. SECTION BASICS
+   ========================================================================== */
+.section {
+  padding: 96px 0;
+}
+
+.section--alt {
+  background: var(--bg-alt);
+}
+
+.section__title {
+  max-width: 760px;
+  margin: 0 0 40px;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+
+/* ==========================================================================
+   7. ABOUT
+   ========================================================================== */
+.about {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+}
+
+.about p {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.stats div {
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--accent);
+}
+
+.stats b {
+  display: block;
+  font-size: 42px;
+  line-height: 1.1;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+
+/* ==========================================================================
+   8. JOURNEY (TIMELINE)
+   ========================================================================== */
+.timeline {
+  margin-left: 6px;
+  border-left: 2px solid var(--line);
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 38px 32px;
+}
+
+/* Green dot on the line */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+.timeline__date {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.timeline__item h3 {
+  margin: 2px 0 4px;
+  font-size: 23px;
+}
+
+.timeline__place {
+  color: var(--muted);
+  font-size: 15px;
+  font-style: normal;
+}
+
+.timeline__item p {
+  max-width: 720px;
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+
+/* ==========================================================================
+   9. WORK (PROJECT CARDS)
+   ========================================================================== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  transition: border-color 0.2s;
+}
+
+.project:hover {
+  border-color: var(--accent);
+}
+
+/* The first project is the "featured" one: full width, green gradient */
+.project--featured {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #0e3626, var(--bg));
+}
+
+.project h3 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.project p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+/* Technology tags, e.g. "React", "C#" */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags span {
+  padding: 2px 13px;
+  border: 1px solid var(--accent-dk);
+  border-radius: 99px;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+
+/* ==========================================================================
+   10. SKILLS
+   ========================================================================== */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.skills h3 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 19px;
+}
+
+.skills ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.skills li {
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+/* "Beyond the code" block */
+.beyond {
+  margin-top: 70px;
+}
+
+.beyond h2 {
+  margin: 0 0 14px;
+  font-size: 32px;
+}
+
+.beyond p {
+  margin: 0;
+  color: var(--muted);
+}
+
+
+/* ==========================================================================
+   11. CONTACT
+   ========================================================================== */
+.button {
+  display: inline-block;
+  margin: 6px 10px 6px 0;
+  padding: 14px 30px;
+  border-radius: 99px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.button--outline {
+  border: 1px solid var(--accent);
+  background: none;
+  color: var(--text);
+}
+
+
+/* ==========================================================================
+   12. FOOTER
+   ========================================================================== */
+.footer {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* ==========================================================================
+   13. RESPONSIVE (TABLET / PHONE)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 30px;
+  }
+
+  .hero__photo {
+    order: -1;            /* photo moves to the top on small screens */
+    max-width: 340px;
+  }
+
+  .about,
+  .projects,
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .project--featured {
+    grid-column: auto;
+  }
+
+  .nav__links {
+    gap: 16px;
+  }
+
+  .nav__logo {
+    display: none;
+  }
+}
+
+
+/* ==========================================================================
+   14. REDUCED MOTION (accessibility)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
