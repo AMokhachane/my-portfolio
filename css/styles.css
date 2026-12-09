@@ -138,14 +138,15 @@ a {
    ========================================================================== */
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 0.8fr;
+  grid-template-columns: 1.2fr 1.05fr 0.85fr;
   align-items: center;
-  gap: 20px;
+  column-gap: 40px;            /* space between text | photo | side panel */
+  row-gap: 20px;
   position: relative;
   max-width: 1140px;
-  min-height: 760px;
+  min-height: calc(100vh - 64px);   /* fills the screen under the 64px navbar */
   margin: 0 auto;
-  padding: 40px 24px 0;
+  padding: 16px 24px 0;        /* top padding: space under the navbar */
   overflow: hidden;
 }
 
@@ -153,7 +154,7 @@ a {
 .hero__bar {
   width: 90px;
   height: 5px;
-  margin-bottom: 34px;
+  margin-bottom: 24px;
   background: var(--accent);
 }
 
@@ -175,9 +176,9 @@ a {
 .hero__scroll {
   display: grid;
   place-items: center;
-  width: 84px;
-  height: 84px;
-  margin-top: 40px;
+  width: 64px;
+  height: 64px;
+  margin-top: 28px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
@@ -192,7 +193,7 @@ a {
 /* --- Hero: middle column (photo) --- */
 .hero__photo {
   position: relative;
-  align-self: end;
+  align-self: center;     /* was "end". Use "start" to push it even higher */
   justify-self: center;
   width: 100%;
   max-width: 430px;
@@ -215,8 +216,8 @@ a {
   object-fit: cover;
   object-position: top;
   border-radius: 220px 220px 0 0;            /* arched top */
-  -webkit-mask-image: linear-gradient(#000 82%, transparent);
-          mask-image: linear-gradient(#000 82%, transparent);  /* fades out at the bottom */
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+          mask-image: linear-gradient(#000 82%, transparent);
 }
 
 /* --- Hero: right column (side panel) --- */
@@ -423,6 +424,107 @@ a {
   font-size: 13px;
 }
 
+
+/* Wide project card: spans both columns */
+.project--wide {
+  grid-column: span 2;
+}
+
+/* Small label above a project title, e.g. "Freelance · Ongoing" */
+.project__label {
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Group of websites inside one card */
+.sites {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.site {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.site h4 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+/* A website with a video: text on the left, video on the right */
+.site--video {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.site__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #000;
+}
+
+/* Website screenshot shown instead of a video */
+.site__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+
+.site__image:hover {
+  border-color: var(--accent);
+}
+
+/* "View more pages" toggle: spans the full width under the text and image */
+.site__more {
+  grid-column: 1 / -1;
+}
+
+.site__more summary {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.site__gallery figure {
+  margin: 0;
+}
+
+.site__gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.site__gallery figcaption {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
 
 /* ==========================================================================
    10. SKILLS
@@ -653,6 +755,21 @@ a {
   font-size: 14px;
 }
 
+/* Screenshot gallery: first image full width, the rest in two columns */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.gallery .shot {
+  margin: 0;
+}
+
+.gallery .shot:first-child {
+  grid-column: span 2;
+}
+
 /* Link inside a project card on the home page */
 .project .link-underline {
   display: inline-block;
@@ -666,7 +783,12 @@ a {
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 30px;
+    min-height: 0;
+    padding-top: 20px;
+  }
+
+  .site--video {
+    grid-template-columns: 1fr;
   }
 
   .hero__photo {
@@ -677,11 +799,14 @@ a {
   .about,
   .projects,
   .skills,
-  .roles {
+  .roles,
+  .gallery {
     grid-template-columns: 1fr;
   }
 
-  .project--featured {
+  .project--featured,
+  .project--wide,
+  .gallery .shot:first-child {
     grid-column: auto;
   }
 
